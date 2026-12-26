@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><AssemblyName>Case-Password.Core</AssemblyName></PropertyGroup>
+  <ItemGroup><None Update="case-password.yaml" TargetPath="Araclar/case-password.yaml" CopyToOutputDirectory="PreserveNewest"/></ItemGroup>
+</Project>

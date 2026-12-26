@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType><AssemblyName>Case-Password.App</AssemblyName><UseWPF>true</UseWPF>
+    <RootNamespace>CasePassword.Desktop</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="../Core/Core.csproj"/></ItemGroup>
+</Project>

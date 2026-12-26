@@ -1,0 +1,37 @@
+# Build output and editor files
+**/[Bb]in/
+**/[Oo]bj/
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.pdb
+*.exe
+*.dll
+*.zip
+build-*/
+probe/
+TestResults/
+*.log
+*.tmp
+*.bak
+
+# Local data, recovery keys, and personal configuration
+*.json
+!global.json
+*.agekey
+*.age
+*.key
+*.pem
+*.pfx
+*.kdbx
+*.sops.*
+keys.txt
+.env
+.env.*
+Veri/
+Önceki/
+*-Anahtar/
+.hazir
+.kilit

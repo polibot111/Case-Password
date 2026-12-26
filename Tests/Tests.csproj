@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><AssemblyName>Case-Password.Tests</AssemblyName><UseWPF>true</UseWPF></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../Core/Core.csproj"/><ProjectReference Include="../Desktop/Desktop.csproj"/><ProjectReference Include="../Cli/Cli.csproj"/></ItemGroup>
+</Project>

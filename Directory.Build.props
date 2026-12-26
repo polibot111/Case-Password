@@ -1,0 +1,17 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseAppHost>true</UseAppHost>
+    <LangVersion>14.0</LangVersion>
+    <Version>1.0.0</Version>
+    <Product>Case-Password</Product>
+    <Company>Case-Password</Company>
+    <DebugType>none</DebugType>
+    <Deterministic>true</Deterministic>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <NuGetAudit>false</NuGetAudit>
+    <ApplicationIcon Condition="Exists('$(MSBuildThisFileDirectory)Case-Password.ico')">$(MSBuildThisFileDirectory)Case-Password.ico</ApplicationIcon>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,214 @@
+<Window x:Class="CasePassword.Desktop.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Case-Password" Background="{StaticResource Paper}"
+ Width="1020" Height="656" MinWidth="868" MinHeight="555" FontFamily="Segoe UI" FontSize="14" Foreground="{StaticResource Ink}"
+ WindowStartupLocation="CenterScreen" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display"
+ Loaded="LoadedWindow" PreviewKeyDown="Keys" Deactivated="OnBlur" Closing="OnClosing">
+ <Grid x:Name="Body">
+  <Grid.ColumnDefinitions><ColumnDefinition Width="256"/><ColumnDefinition/></Grid.ColumnDefinitions>
+  <Border Background="{StaticResource Steel}">
+   <Grid Margin="16,28,16,24" TextElement.Foreground="White">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <StackPanel Orientation="Horizontal" Margin="12,0,0,0">
+     <Border Width="40" Height="40" Background="{StaticResource Mint}" CornerRadius="12">
+      <Grid Width="28" Height="28">
+       <Ellipse Stroke="{StaticResource Steel}" StrokeThickness="2.5" Margin="2"/>
+       <Ellipse Width="7" Height="7" Fill="{StaticResource Steel}"/>
+       <Path Stroke="{StaticResource Steel}" StrokeThickness="2.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M 14,14 L 21,7 M 14,2 L 14,5 M 14,23 L 14,26 M 2,14 L 5,14 M 23,14 L 26,14"/>
+      </Grid>
+     </Border>
+     <TextBlock Text="Case-Password" FontSize="20" FontWeight="SemiBold" Margin="12,0,0,2"/>
+    </StackPanel>
+    <StackPanel Grid.Row="1" Margin="0,36,0,0">
+     <TextBlock Text="DOSYALARIM" Margin="12,0,0,10" FontWeight="SemiBold" FontSize="12" Foreground="{StaticResource SteelMuted}"/>
+     <Button x:Name="FolderData" Style="{StaticResource Side}" Click="ShowData" AutomationProperties.Name="Kasa dosyasını göster">
+      <DockPanel>
+       <TextBlock Style="{StaticResource Icon}" Text="&#xE8E5;" Foreground="{StaticResource Mint}" Margin="0,0,12,0" FontSize="18"/>
+       <StackPanel>
+        <TextBlock Text="Kasa dosyasını göster"/>
+        <TextBlock Text="case-password.sops.json" FontWeight="Normal" Foreground="{StaticResource SteelMuted}" Margin="0,4,0,0" FontSize="13"/>
+       </StackPanel>
+      </DockPanel>
+     </Button>
+     <Button x:Name="FolderKey" Style="{StaticResource Side}" Click="ShowKey" AutomationProperties.Name="Anahtarı göster">
+      <DockPanel>
+       <Viewbox Width="18" Height="18" Margin="0,0,12,0">
+        <Path Data="M10.5 13.5 A6.5 6.5 0 1 0 8.5 11.5 L1 19 L1 23 L5 23 L5 20 L8 20 L8 17 L11 14 M16 7 A1 1 0 1 1 18 7 A1 1 0 1 1 16 7" Stroke="{StaticResource Mint}" StrokeThickness="1.6" StrokeLineJoin="Round"/>
+       </Viewbox>
+       <StackPanel>
+        <TextBlock Text="Anahtarı göster"/>
+        <TextBlock Text="case-password.agekey" FontWeight="Normal" Foreground="{StaticResource SteelMuted}" Margin="0,4,0,0" FontSize="13"/>
+       </StackPanel>
+      </DockPanel>
+     </Button>
+     <Border Height="1" Background="#345457" Margin="12,12,12,12"/>
+     <Button x:Name="RestoreButton" Click="RestoreClick" Style="{StaticResource Side}" AutomationProperties.Name="Yedekten geri yükle">
+      <StackPanel Orientation="Horizontal">
+       <TextBlock Style="{StaticResource Icon}" Text="&#xE81C;" FontSize="18" Foreground="{StaticResource Mint}" Margin="0,0,12,0"/>
+       <TextBlock Text="Yedekten geri yükle"/>
+      </StackPanel>
+     </Button>
+    </StackPanel>
+    <StackPanel Grid.Row="3" Margin="12,0,8,0">
+     <StackPanel Orientation="Horizontal">
+      <TextBlock Text="&gt;_" FontFamily="Consolas" FontSize="17" FontWeight="Bold" Foreground="{StaticResource Mint}" Margin="0,0,8,0"/>
+      <TextBlock Text="PowerShell" FontWeight="SemiBold"/>
+     </StackPanel>
+     <Grid Margin="0,10,0,0">
+      <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <Grid.RowDefinitions><RowDefinition Height="24"/><RowDefinition Height="24"/><RowDefinition Height="24"/></Grid.RowDefinitions>
+      <TextBlock Text="case-password liste" FontFamily="Consolas" FontSize="12"/><TextBlock Grid.Row="1" Text="case-password ara ..." FontFamily="Consolas" FontSize="12"/>
+      <TextBlock Grid.Row="2" Text="case-password &lt;ad&gt;" FontFamily="Consolas" FontSize="12"/>
+      <TextBlock Text="Listele" Grid.Column="1" FontSize="12" Foreground="{StaticResource SteelMuted}"/>
+      <TextBlock Text="Ara" Grid.Column="1" Grid.Row="1" FontSize="12" Foreground="{StaticResource SteelMuted}"/>
+      <TextBlock Text="Kopyala" Grid.Column="1" Grid.Row="2" FontSize="12" Foreground="{StaticResource SteelMuted}"/>
+     </Grid>
+    </StackPanel>
+   </Grid>
+  </Border>
+  <Grid Grid.Column="1" Margin="32,28,32,0">
+   <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="56"/></Grid.RowDefinitions>
+   <Grid x:Name="ListPane">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+    <DockPanel>
+     <Button x:Name="AddButton" Style="{StaticResource Primary}" DockPanel.Dock="Right" Click="Add" ToolTip="Ctrl+N" AutomationProperties.Name="Yeni kayıt">
+      <StackPanel Orientation="Horizontal">
+       <TextBlock Style="{StaticResource Icon}" Text="&#xE710;" Margin="0,0,8,0" FontSize="14"/><TextBlock Text="Yeni kayıt"/>
+      </StackPanel>
+     </Button>
+     <StackPanel Orientation="Horizontal">
+      <TextBlock Text="Kayıtlarım" Style="{StaticResource Head}"/>
+      <Border x:Name="CountBox" Background="{StaticResource MintSoft}" Margin="12,3,0,0" CornerRadius="12" VerticalAlignment="Center" Padding="9,3">
+       <TextBlock x:Name="Count" Foreground="{StaticResource Action}" FontWeight="SemiBold" FontSize="13"/>
+      </Border>
+     </StackPanel>
+    </DockPanel>
+    <Border x:Name="SearchBorder" Grid.Row="1" Style="{StaticResource InputFrame}" Margin="0,20,0,16">
+     <DockPanel>
+      <TextBlock Text="&#xE721;" Style="{StaticResource Icon}" Foreground="{StaticResource Hint}" Margin="0,0,12,0"/>
+      <TextBlock x:Name="Shortcut" Text="Ctrl + F" DockPanel.Dock="Right" FontSize="12" Foreground="{StaticResource Muted}"/>
+      <Button Style="{StaticResource Tiny}" x:Name="ClearSearch" DockPanel.Dock="Right" Click="ClearFind" Visibility="Collapsed" ToolTip="Aramayı temizle" AutomationProperties.Name="Aramayı temizle">
+       <TextBlock Text="&#xE711;" Style="{StaticResource Icon}" FontSize="12"/>
+      </Button>
+      <Grid>
+       <TextBlock x:Name="Hint" Text="Ad veya not ara" Margin="2,0" Foreground="{StaticResource Muted}" IsHitTestVisible="False"/>
+       <TextBox x:Name="Search" MaxLength="256" TextChanged="Find" AutomationProperties.Name="Ad veya not ara"/>
+      </Grid>
+     </DockPanel>
+    </Border>
+    <ListBox x:Name="Records" Grid.Row="2" BorderThickness="0" Background="Transparent" Padding="0"
+             ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto"
+             VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling"
+             HorizontalContentAlignment="Stretch" AutomationProperties.Name="Kayıtlarım">
+     <ListBox.ItemContainerStyle>
+      <Style TargetType="ListBoxItem">
+       <Setter Property="Margin" Value="0,0,0,8"/>
+       <Setter Property="Template"><Setter.Value>
+        <ControlTemplate TargetType="ListBoxItem">
+         <Border x:Name="Card" BorderBrush="{StaticResource Line}" BorderThickness="1" Background="White" CornerRadius="10">
+          <ContentPresenter/>
+         </Border>
+         <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Card" Property="Background" Value="#F3F9F6"/></Trigger>
+          <Trigger Property="IsSelected" Value="True"><Setter TargetName="Card" Property="BorderBrush" Value="{StaticResource Focus}"/></Trigger>
+          <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="Card" Property="BorderBrush" Value="{StaticResource Focus}"/></Trigger>
+         </ControlTemplate.Triggers>
+        </ControlTemplate>
+       </Setter.Value></Setter>
+      </Style>
+     </ListBox.ItemContainerStyle>
+     <ListBox.ItemTemplate>
+      <DataTemplate>
+       <Grid Margin="16,12,8,12" MinHeight="48">
+        <Grid.ColumnDefinitions>
+         <ColumnDefinition/><ColumnDefinition Width="84"/><ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
+         <TextBlock Text="{Binding Name}" Foreground="{StaticResource Ink}" FontWeight="SemiBold" FontSize="16" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}"/>
+         <TextBlock Text="{Binding Summary}" FontSize="13" Foreground="{StaticResource Hint}" TextTrimming="CharacterEllipsis" Margin="0,3,0,0" ToolTip="{Binding Note}">
+          <TextBlock.Style><Style TargetType="TextBlock"><Style.Triggers><DataTrigger Binding="{Binding Summary}" Value=""><Setter Property="Visibility" Value="Collapsed"/></DataTrigger></Style.Triggers></Style></TextBlock.Style>
+         </TextBlock>
+        </StackPanel>
+        <TextBlock Text="••••••••" Grid.Column="1" Foreground="{StaticResource Muted}" FontSize="16"/>
+        <StackPanel Orientation="Horizontal" Grid.Column="2">
+         <Button Click="CopyValue" Background="{StaticResource MintSoft}" Foreground="{StaticResource Action}" ToolTip="Değeri kopyala" AutomationProperties.Name="Değeri kopyala" Margin="0,0,4,0">
+          <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE8C8;" Margin="0,0,8,0"/><TextBlock Text="Kopyala"/></StackPanel>
+         </Button>
+         <Button Style="{StaticResource Tiny}" Click="CopyCommand" ToolTip="{Binding Command, StringFormat='Komutu kopyala  ·  {0}'}" AutomationProperties.Name="Komutu kopyala">
+          <TextBlock Text="&gt;_" FontFamily="Consolas" FontSize="17" FontWeight="Bold"/>
+         </Button>
+         <Button Style="{StaticResource Tiny}" Click="Edit" ToolTip="Düzenle ve değeri görüntüle" AutomationProperties.Name="Düzenle"><TextBlock Style="{StaticResource Icon}" Text="&#xE70F;"/></Button>
+         <Button Style="{StaticResource Tiny}" Click="Remove" ToolTip="Sil" AutomationProperties.Name="Sil" Foreground="{StaticResource Danger}"><TextBlock Style="{StaticResource Icon}" Text="&#xE74D;"/></Button>
+        </StackPanel>
+       </Grid>
+      </DataTemplate>
+     </ListBox.ItemTemplate>
+    </ListBox>
+    <StackPanel x:Name="Empty" Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="400" Margin="0,0,0,24" Visibility="Collapsed">
+     <Grid Width="156" Height="108" Margin="0,0,0,18" x:Name="Drawing">
+      <Ellipse Width="108" Height="108" Fill="{StaticResource MintSoft}"/>
+      <Border Width="112" Height="58" BorderBrush="#5A9487" Background="#D3ECE3" BorderThickness="1.6" CornerRadius="9" RenderTransformOrigin="0.5,0.5">
+       <Border.RenderTransform><RotateTransform Angle="-12" CenterX="0" CenterY="0"/></Border.RenderTransform>
+      </Border>
+      <Border Width="116" Height="62" Margin="12,12,0,0" BorderBrush="{StaticResource Steel}" Background="White" BorderThickness="1.8" CornerRadius="9">
+       <StackPanel Orientation="Horizontal" Margin="12,0,0,0">
+        <Border Background="{StaticResource Mint}" Width="30" Height="32" CornerRadius="7">
+         <TextBlock Text="&#xE72E;" Style="{StaticResource Icon}" Foreground="{StaticResource Steel}" FontSize="16"/>
+        </Border>
+        <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+         <Border Background="#B5CAC5" Width="41" Height="4" HorizontalAlignment="Left" CornerRadius="2"/>
+         <TextBlock Text="••••••" Foreground="{StaticResource Steel}" FontSize="17"/>
+        </StackPanel>
+       </StackPanel>
+      </Border>
+     </Grid>
+     <TextBlock x:Name="EmptyTitle" FontWeight="SemiBold" FontSize="21" HorizontalAlignment="Center"/>
+     <TextBlock x:Name="EmptyNote" TextWrapping="Wrap" TextAlignment="Center" Foreground="{StaticResource Hint}" Margin="0,8,0,0"/>
+     <Button x:Name="First" Style="{StaticResource Primary}" Margin="0,20,0,0" HorizontalAlignment="Center" Content="İlk kaydı ekle" Click="EmptyAction"/>
+    </StackPanel>
+   </Grid>
+   <ScrollViewer x:Name="EditPane" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Margin="0,0,12,8">
+     <DockPanel Margin="0,0,0,24">
+      <Button DockPanel.Dock="Right" Style="{StaticResource Tiny}" Click="Cancel" ToolTip="Kapat (Esc)" AutomationProperties.Name="Kapat"><TextBlock Style="{StaticResource Icon}" Text="&#xE711;" FontSize="14"/></Button>
+      <TextBlock x:Name="FormTitle" Style="{StaticResource Head}"/>
+     </DockPanel>
+     <TextBlock Text="Kayıt adı" Style="{StaticResource Field}"/>
+     <Border Style="{StaticResource InputFrame}"><TextBox x:Name="NameBox" TextChanged="NameChanged" MaxLength="90" AutomationProperties.Name="Kayıt adı"/></Border>
+     <StackPanel Orientation="Horizontal" Margin="0,6,0,20">
+      <TextBlock Text="Komut" FontSize="13" Foreground="{StaticResource Hint}" Margin="0,0,8,0"/>
+      <TextBlock x:Name="Preview" Foreground="{StaticResource Action}" FontFamily="Consolas" FontSize="14" TextTrimming="CharacterEllipsis"/>
+     </StackPanel>
+     <TextBlock Text="Şifre veya gizli değer" Style="{StaticResource Field}"/>
+     <Border Style="{StaticResource InputFrame}" Padding="12,1,1,1">
+      <DockPanel>
+       <Button DockPanel.Dock="Right" x:Name="Reveal" Style="{StaticResource Tiny}" Click="RevealClick" ToolTip="Değeri göster" AutomationProperties.Name="Değeri göster veya gizle">
+        <TextBlock x:Name="Eye" Style="{StaticResource Icon}" Text="&#xE7B3;" FontSize="18"/>
+       </Button>
+       <Grid>
+        <PasswordBox x:Name="Password" MaxLength="32768" AutomationProperties.Name="Gizli değer"/>
+        <TextBox x:Name="VisibleValue" Visibility="Collapsed" IsUndoEnabled="False" MaxLength="32768" AutomationProperties.Name="Görünen değer"/>
+       </Grid>
+      </DockPanel>
+     </Border>
+     <StackPanel Orientation="Horizontal" Margin="0,20,0,8">
+      <TextBlock Text="Not" FontWeight="SemiBold"/><TextBlock Text="İsteğe bağlı" Margin="8,0,0,0" FontSize="13" Foreground="{StaticResource Muted}"/>
+     </StackPanel>
+     <Border Style="{StaticResource InputFrame}" Padding="12,8">
+      <TextBox x:Name="Notes" Height="62" MaxLength="2000" AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Not"/>
+     </Border>
+     <TextBlock Text="Ad ve not, arama sonuçlarında görünür. Gizli bilgiyi değer alanına yaz." TextWrapping="Wrap" FontSize="13" Foreground="{StaticResource Hint}" Margin="0,6,0,0"/>
+     <TextBlock x:Name="Validation" Foreground="{StaticResource Danger}" Margin="0,12,0,0" TextWrapping="Wrap" Visibility="Collapsed"/>
+     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+      <Button Content="Vazgeç" Click="Cancel" Margin="0,0,8,0"/>
+      <Button x:Name="SaveButton" Content="Kaydet" Style="{StaticResource Primary}" Click="SaveClick" MinWidth="108" ToolTip="Ctrl+S"/>
+     </StackPanel>
+    </StackPanel>
+   </ScrollViewer>
+   <DockPanel Grid.Row="1">
+    <Button DockPanel.Dock="Right" Style="{StaticResource Tiny}" Click="Refresh" x:Name="Reload" ToolTip="Yenile (F5)" AutomationProperties.Name="Yenile"><TextBlock Text="&#xE72C;" Style="{StaticResource Icon}" FontSize="14"/></Button>
+    <TextBlock Text="SOPS + age" FontWeight="SemiBold" Foreground="{StaticResource Muted}" FontSize="12" Margin="12,0,4,0" DockPanel.Dock="Right"/>
+    <TextBlock x:Name="Status" FontSize="13" Foreground="{StaticResource Hint}" TextTrimming="CharacterEllipsis" AutomationProperties.LiveSetting="Polite"/>
+   </DockPanel>
+  </Grid>
+ </Grid>
+</Window>

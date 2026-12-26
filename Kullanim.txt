@@ -1,0 +1,70 @@
+Case-Password    /    Windows x64    /    1.0
+
+Başlarken
+Masaüstündeki Case-Password kısayolunu aç. İlk kaydı ekle düğmesine bas. Örnek ad olarak ssh-91
+yazabilir, bu kaydı tanımlayan kısa bir not ekleyebilirsin.
+Şifreyi yalnızca gizli değer alanına gir. Ad ve not, liste ve arama çıktılarında
+okunur. Kalem simgesiyle düzenleyebilir, göz simgesiyle değeri görebilirsin.
+Düzenlerken değer alanını boş bırakırsan eski değer korunur.
+
+Kopyalama
+Kopyala düğmesi değeri Windows panosuna alır. >_ düğmesi PowerShell komutunu
+kopyalar. Hedef alanı seçip Ctrl+V ile yapıştır. Case-Password otomatik tuş göndermez.
+Normal panoyu okuyabilen uygulamalar kopyalanan değeri görebilir. Kullanımdan
+sonra başka bir metin kopyala. Case-Password Windows pano geçmişi ve eşitleme için
+dışlama işaretlerini ayarlar. Üçüncü taraf pano yöneticilerini denetlemez.
+
+PowerShell
+Kurulumdan önce açık olan terminali veya ajanı bir kez kapatıp yeniden aç.
+  case-password                   Uygulamayı açar.
+  case-password liste             Kayıt adlarını ve notları gösterir.
+  case-password ara sunucu        Ad ve notlarda arama yapar.
+  case-password ssh-91            Tam adı eşleşen değeri panoya kopyalar.
+  case-password 'İş hesabı'       Boşluklu adları tırnakla kullanabilirsin.
+  case-password dosyalar          JSON dosyasının ve anahtarın konumlarını gösterir.
+
+Ctrl+N yeni kayıt açar. Ctrl+S kaydeder. Ctrl+F aramaya geçer. F5 listeyi yeniler.
+Seçili kayıt üzerinde Ctrl+C değeri kopyalar. Esc formdan çıkar.
+
+Yedekleme
+1. Kasa dosyasını göster düğmesi güncel case-password.sops.json dosyasını seçer.
+   Bu dosyayı kopyala. Yeni kayıt ekledikçe yedeğini güncelle.
+2. Anahtarı göster düğmesi case-password.agekey dosyasını seçer. Bu özel anahtarı
+   bir kez ayrı ve güvenli bir yere kopyala. Anahtar değişirse yenisini sakla.
+   Dosyaların asıllarını taşıma. İkisini aynı paylaşıma veya aynı hesaba koyma.
+   Her iki dosyaya sahip olan kişi şifreleri açabilir. Özel anahtar kaybolursa
+   eşleşen anahtarın başka bir kopyası olmadan veriler geri getirilemez.
+
+Veri      %LOCALAPPDATA%\Case-Password\Veri\case-password.sops.json
+Anahtar   %LOCALAPPDATA%\Case-Password-Anahtar\case-password.agekey
+Önceki    %LOCALAPPDATA%\Case-Password\Veri\Önceki\case-password.sops.json
+
+Her kayıttan önce son dosya şifreli olarak Önceki klasöründe tutulur.
+Silinen bir kaydın önceki sürümde ve eski yedeklerde kalabileceğini unutma.
+
+Geri yükleme
+Yeni bir bilgisayarda Case-Password-Kur.exe dosyasını çalıştır. Uygulamadan
+Yedekten geri yükle düğmesine bas. Önce JSON dosyasını seç. Gerekirse o
+yedeğe ait case-password.agekey dosyasını da seç. Sayıyı kontrol et ve onayla.
+İçe aktarma mevcut listenin tamamını değiştirir. Önceki liste şifreli olarak
+Önceki klasöründe tutulur. Yeni kasadaki kayıtlar o bilgisayarın yerel
+anahtarıyla saklanır. İki güncel dosyayı yeniden ayrı yerlere yedekle.
+
+Güvenlik sınırı
+Kayıt adları, değerler ve notlar diskte SOPS ile şifrelenir. JSON alan adları,
+kayıt sayısı, açık anahtar ve SOPS bilgileri görülebilir. Özel anahtar ayrı
+bir dosyadadır. Aynı Windows hesabında çalışan bir programın dosyalara
+erişimi varsa kayıtları çözebilir. Case-Password ayrıca bir ana parola sormaz.
+Case-Password kendiliğinden buluta dosya göndermez.
+
+Kurulum ve kaldırma
+Uygulama %LOCALAPPDATA%\Programs\Case-Password dizinine kurulur. Kurulum kullanıcı
+PATH değerine bu dizini ve masaüstü ile Başlat menüsüne Case-Password kısayollarını ekler.
+Kaldırmak için uygulamayı kapatıp program dizinini, kısayolları ve kullanıcı
+PATH içindeki bu tek girdiyi kaldırabilirsin. Veri ve anahtar ayrı kalır.
+
+Dahil olan araçlar ve lisanslar
+SOPS 3.13.3    https://github.com/getsops/sops/tree/v3.13.3
+age-keygen 1.3.1    https://github.com/FiloSottile/age/tree/v1.3.1
+.NET Desktop 10.0.10    https://github.com/dotnet/windowsdesktop
+Lisanslar ve kullanım koşulları uygulamanın Lisanslar klasöründedir.
